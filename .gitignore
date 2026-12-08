@@ -1,0 +1,18 @@
+# Dependencias
+node_modules
+dist
+dist-ssr
+
+# Variables de entorno
+.env
+
+# Logs y editores
+*.log
+.vscode/*
+.idea
+.DS_Store
+
+# Datos personales (alumnos y profesores): NO subir
+database/carga_inicial.sql
+*.xlsx
+~$*

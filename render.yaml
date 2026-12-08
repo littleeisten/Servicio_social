@@ -1,0 +1,27 @@
+# Render Blueprint: crea el backend automáticamente.
+# Render > New > Blueprint > elige este repositorio.
+services:
+  - type: web
+    name: sistema-servicio-api
+    runtime: node
+    rootDir: backend
+    plan: free            # cámbialo a "starter" para que no se duerma
+    region: virginia      # misma región que Supabase (us-east-1)
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/salud
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_SSL
+        value: "true"
+      - key: DB_POOL_MAX
+        value: "5"
+      - key: JWT_SECRET
+        generateValue: true   # Render genera un secreto aleatorio
+      - key: DATABASE_URL
+        sync: false           # Render te lo pedirá al crear el servicio
+      - key: GOOGLE_CLIENT_ID
+        sync: false           # el mismo ID de cliente que usa el frontend
+      - key: CORS_ORIGIN
+        sync: false           # la URL de Vercel, p. ej. https://tu-app.vercel.app
