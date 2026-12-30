@@ -1,3 +1,9 @@
+const ETIQUETA_SALIDA = {
+  BAJA: 'Baja definitiva',
+  EGRESO: 'Egreso',
+  CORRECCION: 'Quitar del asesor',
+}
+
 export function BadgeTipo({ tipo }) {
   return <span className={`badge ${tipo === 'ALTA' ? 'bg-success' : 'bg-danger'}`}>{tipo}</span>
 }
@@ -8,7 +14,12 @@ export function DetalleSolicitud({ s, admin = false }) {
     <div>
       <strong>{s.boleta}</strong> - {s.nombre}
       {s.tipo === 'ALTA' && admin && <><br /><small className="text-muted">{s.correo}</small></>}
-      {s.tipo === 'BAJA' && <><br /><small className="text-muted">Motivo: {s.motivo}</small></>}
+      {s.tipo === 'BAJA' && (
+        <>
+          <br /><span className="badge bg-secondary-subtle text-secondary">{ETIQUETA_SALIDA[s.tipoSalida] ?? 'Baja'}</span>
+          <br /><small className="text-muted">Motivo: {s.motivo}</small>
+        </>
+      )}
     </div>
   )
 }

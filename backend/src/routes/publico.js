@@ -32,7 +32,7 @@ router.get('/solicitudes', async (req, res) => {
   const { rows } = await pool.query(`
     SELECT s.id_solicitud AS id, s.tipo, s.id_asesor AS "profId", a.nombre AS "profNombre",
            s.matricula AS boleta, COALESCE(s.nombre_alumno, al.nombre) AS nombre,
-           s.correo_alumno AS correo, s.motivo
+           s.correo_alumno AS correo, s.motivo, s.tipo_salida AS "tipoSalida"
     FROM solicitud s
     JOIN asesor a ON a.id_asesor = s.id_asesor
     LEFT JOIN alumno al ON al.id_alumno = s.id_alumno

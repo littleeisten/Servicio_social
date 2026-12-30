@@ -97,8 +97,12 @@ router.post('/solicitudes/baja', async (req, res) => {
   if (!Number.isInteger(profId) || !matricula) {
     return res.status(400).json({ error: 'Selecciona un alumno.' })
   }
-  if (!['BAJA', 'EGRESO'].includes(tipoSalida)) {
+  if (!['BAJA', 'EGRESO', 'CORRECCION'].includes(tipoSalida)) {
     return res.status(400).json({ error: 'Tipo de salida no válido.' })
+  }
+  if (tipoSalida === 'EGRESO') {
+    // Se habilita cuando esté lista la subida de la carta PDF
+    return res.status(400).json({ error: 'El egreso requiere la carta de conclusión (PDF); aún no está habilitado.' })
   }
   if (!motivo) return res.status(400).json({ error: 'Escribe el motivo de la baja.' })
   if (motivo.length > 500) return res.status(400).json({ error: 'El motivo es demasiado largo.' })
@@ -219,6 +223,10 @@ router.patch('/solicitudes/:id', requiereAdmin, async (req, res) => {
            al.id_coasesor, al.semestre_actual, al.fecha_ingreso]
         )
         idEgresado = eg.rows[0].id_egresado
+        await client.query('DELETE FROM alumno WHERE id_alumno = $1', [sol.id_alumno])
+        idAlumno = null
+      } else if (sol.tipo_salida === 'CORRECCION') {
+        // Solo se quita del asesor: no queda como baja ni como egreso
         await client.query('DELETE FROM alumno WHERE id_alumno = $1', [sol.id_alumno])
         idAlumno = null
       } else {

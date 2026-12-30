@@ -8,6 +8,7 @@ export default function ModalBaja({ onClose }) {
   const [profId, setProfId] = useState(conAlumnos[0]?.id ?? '')
   const [elegida, setElegida] = useState('')
   const [motivo, setMotivo] = useState('')
+  const [tipoSalida, setTipoSalida] = useState('BAJA')
   const [error, setError] = useState('')
 
   const prof = profesores.find((p) => p.id === Number(profId))
@@ -23,7 +24,7 @@ export default function ModalBaja({ onClose }) {
   const enviar = async (e) => {
     e.preventDefault()
     try {
-      await crearBaja({ profId, boleta, motivo })
+      await crearBaja({ profId, boleta, motivo, tipoSalida })
       alert('Solicitud de BAJA enviada.')
       onClose()
     } catch (err) {
@@ -50,7 +51,20 @@ export default function ModalBaja({ onClose }) {
         </select>
       </div>
       <div className="mb-3">
-        <label className="form-label fw-semibold">3. Motivo de la baja</label>
+        <label className="form-label fw-semibold">3. Tipo de salida</label>
+        <select value={tipoSalida} onChange={(e) => setTipoSalida(e.target.value)} className="form-select">
+          <option value="BAJA">Baja definitiva</option>
+          <option value="CORRECCION">Quitar de este asesor (error o cambio de asesor)</option>
+          <option value="EGRESO" disabled>Egreso / titulación (próximamente: requiere carta PDF)</option>
+        </select>
+        <div className="form-text">
+          {tipoSalida === 'BAJA'
+            ? 'El alumno deja el posgrado y, según el reglamento, no podrá volver a inscribirse.'
+            : 'Solo se quita al alumno de este asesor. No cuenta como baja y podrá darse de alta de nuevo.'}
+        </div>
+      </div>
+      <div className="mb-3">
+        <label className="form-label fw-semibold">4. Motivo</label>
         <textarea value={motivo} onChange={(e) => setMotivo(e.target.value)} className="form-control" rows="3" placeholder="Ej. Examen de grado aprobado / Cambio de tema" required />
       </div>
     </Modal>
