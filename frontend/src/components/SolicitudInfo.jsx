@@ -5,10 +5,10 @@ export function BadgeTipo({ tipo }) {
 // admin=true muestra también el correo (solo para validar; no se muestra en la vista pública)
 export function DetalleSolicitud({ s, admin = false }) {
   return (
-    <>
+    <div>
       <strong>{s.boleta}</strong> - {s.nombre}
       {s.tipo === 'ALTA' && admin && <><br /><small className="text-muted">{s.correo}</small></>}
       {s.tipo === 'BAJA' && <><br /><small className="text-muted">Motivo: {s.motivo}</small></>}
-    </>
+    </div>
   )
 }

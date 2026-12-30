@@ -7,6 +7,20 @@ const LIMITE = 5
 const RE_CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const RE_BOLETA = /^[0-9A-Za-z]{5,20}$/
 
+const MSG_BAJA_PREVIA =
+  'Este alumno ya fue dado de baja y, según el reglamento, no puede volver a inscribirse.'
+
+// Una baja es definitiva: se busca por boleta o por correo
+async function bajaPrevia(client, matricula, correo) {
+  const { rows } = await client.query(
+    `SELECT 1 FROM alumno_baja
+      WHERE matricula = $1 OR (correo IS NOT NULL AND lower(correo) = lower($2))
+      LIMIT 1`,
+    [matricula, correo]
+  )
+  return rows.length > 0
+}
+
 async function contarAlumnos(client, idAsesor) {
   const { rows } = await client.query(
     'SELECT COUNT(*)::int AS n FROM alumno WHERE id_asesor = $1',
@@ -42,6 +56,10 @@ router.post('/solicitudes/alta', async (req, res) => {
 
   const yaActivo = await pool.query('SELECT 1 FROM alumno WHERE matricula = $1 LIMIT 1', [matricula])
   if (yaActivo.rowCount) return res.status(400).json({ error: 'Esa boleta ya tiene un asesor activo.' })
+
+  if (await bajaPrevia(pool, matricula, correo)) {
+    return res.status(400).json({ error: MSG_BAJA_PREVIA })
+  }
 
   const pendiente = await pool.query(
     "SELECT 1 FROM solicitud WHERE matricula = $1 AND tipo = 'ALTA' AND estatus = 'PENDIENTE' LIMIT 1",
@@ -153,6 +171,11 @@ router.patch('/solicitudes/:id', requiereAdmin, async (req, res) => {
       if (existente.rowCount) {
         await client.query('ROLLBACK')
         return res.status(409).json({ error: 'Esa boleta ya tiene un asesor activo.' })
+      }
+
+      if (await bajaPrevia(client, sol.matricula, sol.correo_alumno)) {
+        await client.query('ROLLBACK')
+        return res.status(409).json({ error: MSG_BAJA_PREVIA })
       }
 
       const ins = await client.query(

@@ -3,6 +3,10 @@
   --guinda: #6e1a42;
   --guinda-oscuro: #4e1030;
   --guinda-claro: #f1dde6;
+  --fondo: #f6f2f5;
+  --texto: #2b1e26;
+  --radio: 16px;
+  --sombra: 0 1px 2px rgba(60, 10, 35, 0.06), 0 8px 24px rgba(60, 10, 35, 0.06);
 
   /* Sobrescribe el "primary" de Bootstrap */
   --bs-primary: #6e1a42;
@@ -16,23 +20,94 @@
   --bs-link-hover-color-rgb: 78, 16, 48;
 }
 
-body { background-color: #f4f6f9; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body {
+  background-color: var(--fondo);
+  color: var(--texto);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
 
-.sidebar { background-color: var(--guinda-oscuro); min-height: 100vh; color: white; }
-.sidebar .nav-link { color: #e6d3dd; padding: 12px 18px; border-radius: 8px; margin-bottom: 8px; cursor: pointer; font-weight: 500; transition: all 0.2s; }
-.sidebar .nav-link.active, .sidebar .nav-link:hover { background-color: var(--guinda); color: white; }
+/* ===== Estructura: barra lateral (PC) + contenido ===== */
+.app { display: flex; min-height: 100vh; }
+.contenido { flex: 1; min-width: 0; padding: 28px 32px; }
+
+.sidebar {
+  width: 250px; flex-shrink: 0; position: sticky; top: 0; height: 100vh;
+  background: linear-gradient(180deg, #5a1136 0%, #3d0b26 100%);
+  color: white;
+}
+.sidebar .nav-link {
+  color: #e6d3dd; padding: 12px 16px; border-radius: 12px; margin-bottom: 6px;
+  cursor: pointer; font-weight: 500; transition: all 0.2s;
+}
+.sidebar .nav-link.active, .sidebar .nav-link:hover { background-color: rgba(255, 255, 255, 0.14); color: white; }
+.sidebar .nav-link.active { box-shadow: inset 3px 0 0 #f0c9dc; }
 .sidebar .text-info { color: #f0c9dc !important; }
 
-.stat-card { border-radius: 12px; border: none; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
-.detail-header { background-color: var(--guinda-oscuro); color: white; border-radius: 12px 12px 0 0; padding: 14px 20px; }
-.modal-fondo { background: rgba(0, 0, 0, 0.5); }
+/* ===== Navegación para teléfono ===== */
+.topbar-movil {
+  display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(90deg, #5a1136, #3d0b26); color: white;
+  margin: -16px -16px 16px; padding: 14px 16px;
+  position: sticky; top: 0; z-index: 1020;
+}
+.bottom-nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 1030; display: flex; gap: 2px;
+  background: #fff; border-top: 1px solid #eadde4;
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+  box-shadow: 0 -6px 20px rgba(60, 10, 35, 0.08);
+}
+.bottom-nav a {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-size: 0.68rem; color: #8a7681; text-decoration: none; padding: 6px 2px;
+  border-radius: 12px; position: relative; text-align: center;
+}
+.bottom-nav a i { font-size: 1.3rem; line-height: 1; }
+.bottom-nav a.active { color: var(--guinda); font-weight: 600; background: var(--guinda-claro); }
+.bottom-nav .contador {
+  position: absolute; top: 0; left: calc(50% + 6px); background: #dc3545; color: #fff;
+  font-size: 0.65rem; font-weight: 700; border-radius: 999px; padding: 1px 6px;
+}
 
-/* Botones y controles con el color guinda */
+/* ===== Tarjetas, tablas, botones ===== */
+.card { border: 0; border-radius: var(--radio); }
+.card.shadow-sm { box-shadow: var(--sombra) !important; }
+.card.rounded-3 { border-radius: var(--radio) !important; }
+.stat-card { border-radius: var(--radio); }
+
+.encabezado {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  background: #fff; padding: 16px 20px; border-radius: var(--radio); box-shadow: var(--sombra);
+  margin-bottom: 20px;
+}
+.encabezado .titulo { font-weight: 700; font-size: 1.15rem; margin: 0; }
+
+.kpi { flex-direction: row; align-items: center; gap: 16px; padding: 18px; }
+.kpi-icono { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+.kpi-titulo { font-weight: 600; font-size: 0.85rem; color: #7a6670; }
+.kpi-valor { font-size: 1.9rem; font-weight: 700; line-height: 1.1; }
+
+.table > thead th, .table-light {
+  --bs-table-bg: #faf6f8; --bs-table-color: #7a6670; --bs-table-border-color: #eadde4;
+}
+.table > thead th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+.table { --bs-table-hover-bg: #faf3f7; }
+
+.detail-header { background: linear-gradient(90deg, var(--guinda-oscuro), var(--guinda)); color: white; border-radius: var(--radio) var(--radio) 0 0; padding: 14px 20px; }
+.modal-fondo { background: rgba(30, 5, 18, 0.55); }
+.modal-content { border: 0; border-radius: var(--radio); overflow: hidden; }
+
+.btn { border-radius: 10px; font-weight: 600; }
 .btn-primary {
   --bs-btn-bg: var(--guinda); --bs-btn-border-color: var(--guinda);
   --bs-btn-hover-bg: var(--guinda-oscuro); --bs-btn-hover-border-color: var(--guinda-oscuro);
   --bs-btn-active-bg: var(--guinda-oscuro); --bs-btn-active-border-color: var(--guinda-oscuro);
   --bs-btn-disabled-bg: var(--guinda); --bs-btn-disabled-border-color: var(--guinda);
+}
+.btn-dark {
+  --bs-btn-bg: var(--guinda-oscuro); --bs-btn-border-color: var(--guinda-oscuro);
+  --bs-btn-hover-bg: #34091f; --bs-btn-hover-border-color: #34091f;
+  --bs-btn-active-bg: #34091f; --bs-btn-active-border-color: #34091f;
 }
 .btn-outline-primary {
   --bs-btn-color: var(--guinda); --bs-btn-border-color: var(--guinda);
@@ -40,5 +115,35 @@ body { background-color: #f4f6f9; font-family: 'Segoe UI', Tahoma, Geneva, Verda
   --bs-btn-active-bg: var(--guinda); --bs-btn-active-border-color: var(--guinda);
   --bs-btn-disabled-color: var(--guinda); --bs-btn-disabled-border-color: var(--guinda);
 }
+.form-control, .form-select { border-radius: 10px; }
 .form-control:focus, .form-select:focus { border-color: #b0507a; box-shadow: 0 0 0 0.25rem rgba(110, 26, 66, 0.2); }
+.alert { border-radius: 12px; }
 .alert-primary { --bs-alert-color: var(--guinda-oscuro); --bs-alert-bg: var(--guinda-claro); --bs-alert-border-color: #dcb3c7; }
+
+/* ===== Teléfono ===== */
+@media (max-width: 767.98px) {
+  .contenido { padding: 16px 16px 96px; }
+  .encabezado { padding: 12px 14px; margin-bottom: 14px; }
+  .encabezado .titulo { font-size: 1rem; }
+  .card.p-4 { padding: 16px !important; }
+
+  /* Tarjetas de resumen compactas: tres en una fila */
+  .kpi { flex-direction: column; text-align: center; gap: 6px; padding: 12px 6px; }
+  .kpi-icono { width: 38px; height: 38px; font-size: 1.15rem; border-radius: 10px; }
+  .kpi-titulo { font-size: 0.7rem; }
+  .kpi-valor { font-size: 1.4rem; }
+
+  /* Las tablas se convierten en tarjetas, una por fila */
+  .tabla-movil thead { display: none; }
+  .tabla-movil, .tabla-movil tbody, .tabla-movil tr { display: block; width: 100%; }
+  .tabla-movil tr { background: #fff; border: 1px solid #eadde4; border-radius: 14px; margin-bottom: 12px; padding: 6px 4px; }
+  .tabla-movil td { display: block; border: 0 !important; padding: 6px 12px; background: transparent !important; box-shadow: none !important; }
+  .tabla-movil td[data-label] { display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: right; }
+  .tabla-movil td[data-label]::before { content: attr(data-label); font-weight: 600; color: #7a6670; text-align: left; flex: 0 0 34%; font-size: 0.8rem; }
+
+  .tabla-movil td[data-label="Acción"] { justify-content: flex-end; }
+  .tabla-movil td[data-label="Acción"]::before { content: none; }
+
+  /* Modales a pantalla completa de ancho */
+  .modal-dialog { margin: 0.75rem; }
+}

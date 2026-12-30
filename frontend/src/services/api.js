@@ -101,3 +101,18 @@ export async function agregarAdmin(datos) {
 export async function quitarAdmin(id) {
   await pedir(`/admins/${id}`, { method: 'DELETE' })
 }
+
+export const getEstadisticas = () => pedir('/admin/estadisticas')
+
+export async function descargarInforme() {
+  const res = await fetch(`${API}/admin/informe.pdf`, {
+    headers: { Authorization: `Bearer ${getToken()}` },
+  })
+  if (!res.ok) throw new Error('No se pudo generar el informe.')
+  const url = URL.createObjectURL(await res.blob())
+  const a = document.createElement('a')
+  a.href = url
+  a.download = 'informe_asesorados.pdf'
+  a.click()
+  URL.revokeObjectURL(url)
+}

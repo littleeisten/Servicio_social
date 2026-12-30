@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react'
 import { useData } from '../context/DataContext'
 import { LIMITE_ASESORADOS } from '../services/api'
 import ModalProfesor from '../components/ModalProfesor'
+import Dashboard from '../components/Dashboard'
 import { BadgeTipo, DetalleSolicitud } from '../components/SolicitudInfo'
 import BotonGoogle from '../components/BotonGoogle'
 import Administradores from '../components/Administradores'
@@ -87,21 +88,23 @@ function PanelAdmin() {
 
   return (
     <>
+      <Dashboard version={solicitudes.length} />
+
       <div className="card border-0 shadow-sm rounded-3 p-4 mb-4">
         <div className="d-flex justify-content-between align-items-center mb-3">
           <h5 className="fw-bold mb-0"><i className="bi bi-inbox-fill text-danger me-2"></i>Solicitudes Pendientes de Aprobación</h5>
           <span className="badge bg-primary">Control Administrativo</span>
         </div>
         <div className="table-responsive">
-          <table className="table table-bordered align-middle">
+          <table className="table table-bordered align-middle tabla-movil">
             <thead className="table-light"><tr><th>Tipo</th><th>Profesor Asesor</th><th>Alumno y Detalles</th><th>Acción Administrativa</th></tr></thead>
             <tbody>
               {solicitudes.map((s) => (
                 <tr key={s.id}>
-                  <td><BadgeTipo tipo={s.tipo} /></td>
-                  <td>{s.profNombre}</td>
-                  <td><DetalleSolicitud s={s} admin /></td>
-                  <td>
+                  <td data-label="Tipo"><BadgeTipo tipo={s.tipo} /></td>
+                  <td data-label="Profesor">{s.profNombre}</td>
+                  <td data-label="Alumno"><DetalleSolicitud s={s} admin /></td>
+                  <td data-label="Acción">
                     <div className="d-flex gap-2">
                       <button className="btn btn-sm btn-success" onClick={intentar(() => resolver(s.id, true))}><i className="bi bi-check-lg me-1"></i> Aceptar</button>
                       <button className="btn btn-sm btn-danger" onClick={intentar(() => resolver(s.id, false))}><i className="bi bi-x-lg me-1"></i> Rechazar</button>
@@ -121,16 +124,16 @@ function PanelAdmin() {
           <button className="btn btn-dark btn-sm" onClick={() => setModalProfesor(true)}><i className="bi bi-person-plus-fill me-1"></i> Dar de Alta Profesor</button>
         </div>
         <div className="table-responsive">
-          <table className="table table-hover align-middle">
+          <table className="table table-hover align-middle tabla-movil">
             <thead className="table-light"><tr><th>Nombre</th><th>Correo</th><th>Programa</th><th>Cupo Actual</th><th>Acciones</th></tr></thead>
             <tbody>
               {profesores.map((p) => (
                 <tr key={p.id}>
-                  <td className="fw-semibold">{p.nombre}</td>
-                  <td className="small">{p.correo}</td>
-                  <td>{p.programa}</td>
-                  <td><span className="badge bg-secondary">{p.alumnos.length} / {LIMITE_ASESORADOS}</span></td>
-                  <td><button className="btn btn-sm btn-outline-danger" onClick={() => borrarProfesor(p)}><i className="bi bi-trash me-1"></i> Eliminar</button></td>
+                  <td className="fw-semibold" data-label="Nombre">{p.nombre}</td>
+                  <td className="small" data-label="Correo">{p.correo}</td>
+                  <td data-label="Programa">{p.programa}</td>
+                  <td data-label="Cupo"><span className="badge bg-secondary">{p.alumnos.length} / {LIMITE_ASESORADOS}</span></td>
+                  <td data-label="Acción"><button className="btn btn-sm btn-outline-danger" onClick={() => borrarProfesor(p)}><i className="bi bi-trash me-1"></i> Eliminar</button></td>
                 </tr>
               ))}
             </tbody>

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useData } from '../context/DataContext'
 import { LIMITE_ASESORADOS } from '../services/api'
 
@@ -6,6 +6,15 @@ export default function Profesores() {
   const { profesores } = useData()
   const [filtro, setFiltro] = useState('')
   const [seleccionadoId, setSeleccionadoId] = useState(null)
+  const detalleRef = useRef(null)
+
+  // En el teléfono el detalle queda abajo: al tocar "Ver" se baja hasta él
+  const ver = (id) => {
+    setSeleccionadoId(id)
+    if (window.innerWidth < 768) {
+      setTimeout(() => detalleRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50)
+    }
+  }
 
   const filtrados = profesores.filter((p) => p.nombre.toLowerCase().includes(filtro.toLowerCase()))
   const prof = profesores.find((p) => p.id === seleccionadoId) ?? profesores[0]
@@ -22,7 +31,7 @@ export default function Profesores() {
             <button className="btn btn-primary" type="button">Buscar</button>
           </div>
           <div className="table-responsive">
-            <table className="table table-hover align-middle">
+            <table className="table table-hover align-middle tabla-movil">
               <thead className="table-light">
                 <tr><th>Profesor</th><th>Asesorados</th><th>Disponibilidad</th><th>Acción</th></tr>
               </thead>
@@ -31,14 +40,14 @@ export default function Profesores() {
                   const disp = LIMITE_ASESORADOS - p.alumnos.length
                   return (
                     <tr key={p.id} className={p.id === prof?.id ? 'table-active' : ''}>
-                      <td className="fw-medium">{p.nombre}</td>
-                      <td>{p.alumnos.length} / {LIMITE_ASESORADOS}</td>
-                      <td>
+                      <td className="fw-medium" data-label="Profesor">{p.nombre}</td>
+                      <td data-label="Asesorados">{p.alumnos.length} / {LIMITE_ASESORADOS}</td>
+                      <td data-label="Disponibilidad">
                         {disp > 0
                           ? <span className="badge bg-success-subtle text-success rounded-pill px-3">{disp} lugares</span>
                           : <span className="badge bg-danger-subtle text-danger rounded-pill px-3">Sin lugares</span>}
                       </td>
-                      <td><button className="btn btn-sm btn-outline-primary rounded-pill" onClick={() => setSeleccionadoId(p.id)}><i className="bi bi-eye"></i> Ver</button></td>
+                      <td data-label="Acción"><button className="btn btn-sm btn-outline-primary rounded-pill" onClick={() => ver(p.id)}><i className="bi bi-eye"></i> Ver</button></td>
                     </tr>
                   )
                 })}
@@ -66,7 +75,7 @@ export default function Profesores() {
       </div>
 
       {/* Detalle */}
-      <div className="col-md-6">
+      <div className="col-md-6" ref={detalleRef} style={{ scrollMarginTop: 80 }}>
         {prof && (
           <div className="card border-0 shadow-sm rounded-3">
             <div className="detail-header d-flex justify-content-between align-items-center">

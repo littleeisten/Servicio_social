@@ -29,17 +29,17 @@ export default function AltasBajas() {
           <div className="card border-0 shadow-sm rounded-3 p-4">
             <h5 className="fw-bold mb-3"><i className="bi bi-clock-history text-warning me-2"></i>Solicitudes de Alta y Baja Registradas</h5>
             <div className="table-responsive">
-              <table className="table table-bordered align-middle">
+              <table className="table table-bordered align-middle tabla-movil">
                 <thead className="table-light">
                   <tr><th>Movimiento</th><th>Profesor Asesor</th><th>Datos del Alumno / Motivo</th><th>Estatus</th></tr>
                 </thead>
                 <tbody>
                   {solicitudes.map((s) => (
                     <tr key={s.id}>
-                      <td><BadgeTipo tipo={s.tipo} /></td>
-                      <td>{s.profNombre}</td>
-                      <td><DetalleSolicitud s={s} /></td>
-                      <td><span className="badge bg-warning text-dark"><i className="bi bi-hourglass-split me-1"></i> Pendiente de aprobación</span></td>
+                      <td data-label="Movimiento"><BadgeTipo tipo={s.tipo} /></td>
+                      <td data-label="Profesor">{s.profNombre}</td>
+                      <td data-label="Alumno"><DetalleSolicitud s={s} /></td>
+                      <td data-label="Estatus"><span className="badge bg-warning text-dark"><i className="bi bi-hourglass-split me-1"></i> Pendiente de aprobación</span></td>
                     </tr>
                   ))}
                   {solicitudes.length === 0 && <tr><td colSpan="4" className="text-center text-muted">No hay solicitudes pendientes.</td></tr>}

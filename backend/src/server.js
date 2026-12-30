@@ -7,6 +7,7 @@ import auth from './routes/auth.js'
 import asesores from './routes/asesores.js'
 import solicitudes from './routes/solicitudes.js'
 import admins from './routes/admins.js'
+import informes from './routes/informes.js'
 
 const app = express()
 if (!process.env.JWT_SECRET) {
@@ -41,6 +42,7 @@ app.use('/api/auth', auth)
 app.use('/api', asesores)
 app.use('/api', solicitudes)
 app.use('/api', admins)
+app.use('/api', informes)
 
 app.use((err, req, res, next) => {
   console.error(err)

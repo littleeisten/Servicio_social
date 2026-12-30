@@ -11,7 +11,7 @@ export default function Modal({ titulo, icono, headerClass = 'bg-primary text-wh
 
   return (
     <div className="modal d-block modal-fondo" tabIndex="-1" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="modal-dialog">
+      <div className="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <form className="modal-content" onSubmit={onSubmit}>
           <div className={`modal-header ${headerClass}`}>
             <h5 className="modal-title"><i className={`bi ${icono} me-2`}></i>{titulo}</h5>
